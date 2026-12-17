@@ -31,3 +31,28 @@ venv/
 *.bak
 *.tmp
 *.py.before-*
+
+# Additional model and checkpoint protection
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.bin
+
+# Additional audio and video formats
+*.ogg
+*.opus
+*.aac
+*.mkv
+*.webm
+*.mov
+*.avi
+
+# Local media extraction directories
+/studio/clip_*/
+
+# Intermediate V5 development files
+/studio/web_backend_v5.py
+/studio/web_bilingual_v5.py

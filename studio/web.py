@@ -21,44 +21,110 @@ from uuid import uuid4
 HTML = r'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QM Voice Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#10151d;--panel:#19212c;--line:#344252;--accent:#79e1cf;--muted:#aab8c8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef4f8;font:15px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:28px 20px 60px}h1{margin:0;font-size:29px}h2{font-size:18px;margin:0 0 12px}.sub,small{color:var(--muted)}.panel,.section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}label{display:block;font-size:13px;color:var(--muted);margin:8px 0 5px}input,textarea,select,button{font:inherit;border:1px solid var(--line);border-radius:7px;background:#111923;color:#eef4f8;padding:9px}input,select,textarea{width:100%}textarea{min-height:105px;resize:vertical;line-height:1.6}button{cursor:pointer;width:auto}button.primary{background:var(--accent);color:#102323;font-weight:700;border:0}button:disabled{opacity:.5;cursor:not-allowed}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}audio{width:100%;height:38px;margin-top:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;background:#10151d;padding:12px;border-radius:8px;font-size:12px}a{color:var(--accent)}.error{color:#ffb2a8} .tag{color:var(--accent);font-size:13px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
-</style><main><div class="row"><div class="grow"><h1>QM Voice Studio <small>V4</small></h1><p class="sub">Telugu narration · IndicF5 · local Docker GPU engine</p></div><span class="tag">LOCAL WORKSPACE</span></div>
-<div class="panel"><h2>Voice library</h2><label for="root">Voice root (relative to workspace, or absolute inside workspace)</label><div class="row"><input id="root" class="grow" value="voices/telugu"><button id="refresh">Refresh voices</button></div><p id="library" class="sub" role="status"></p><small>New profiles: reference.wav and reference.txt in any nested directory. Existing legacy reference filenames are supported.</small><details style="margin-top:18px" id="manager"><summary style="cursor:pointer;font-weight:600">Manage voice profiles</summary><div class="row" style="margin-top:12px"><select id="existing" class="grow" aria-label="Existing voice"></select><button id="loadVoice" type="button">Load profile</button><button id="newVoice" type="button">New profile</button></div><label for="profilePath">Profile path relative to voice root</label><input id="profilePath" placeholder="people/my_narrator/energetic"><label for="refFile">Reference audio or video</label><input id="refFile" type="file" accept="audio/*,video/*,.mp3,.wav,.mp4,.m4a,.mkv,.webm,.mov,.flac,.ogg,.aac,.avi,.opus,.wma,.wmv,.m4v,.aiff,.caf,.ts,.3gp,.amr,.ape,.ac3,.eac3,.w64"><small>Up to 200 MB. Select a clean section with one speaker and no background music. Leave empty for transcript-only updates.</small><div class="controls"><div><label for="clipStart">Start time (seconds)</label><input id="clipStart" type="number" min="0" max="86400" step="0.01" value="0"></div><div><label for="clipDuration">Clip duration (seconds)</label><input id="clipDuration" type="number" min="1" max="30" step="0.01" value="10"></div></div><div class="row" style="margin-top:10px"><button id="prepareClip" type="button">Extract &amp; preview clip</button><span id="clipState" class="sub" role="status"></span></div><small>FFmpeg extracts the first audio track and converts to 24 kHz mono PCM WAV. Preview the exact extracted clip before writing its transcript.</small><audio id="managerAudio" controls preload="none" hidden></audio><label for="refText">Exact reference transcript</label><textarea id="refText" placeholder="Enter the exact words spoken in the extracted clip"></textarea><label><input id="replaceVoice" style="width:auto" type="checkbox"> Allow updating an existing profile (backup first)</label><label><input id="rights" style="width:auto" type="checkbox"> I have permission to use this recording for voice cloning and my intended output.</label><div class="row"><button id="saveVoice" class="primary" type="button">Save voice profile</button><span id="voiceState" role="status" class="sub"></span></div><small>Profile management writes only inside the workspace voices/ directory. Existing references are backed up under studio/voice_backups/.</small></details></div>
+</style><main><div class="row"><div class="grow"><h1>QM Voice Studio <small>V5</small></h1><p class="sub" id="engineInfo">Telugu narration · IndicF5 · local Docker GPU engine</p></div><span class="tag">LOCAL WORKSPACE</span></div>
+<div class="panel"><label for="language">Narration language</label><select id="language"><option value="telugu">Telugu · IndicF5</option><option value="english">English · Chatterbox Turbo</option></select><small>One language per job. Both engines use the same GPU sequentially.</small></div><div class="panel"><h2>Voice library</h2><label for="root">Voice root (relative to workspace, or absolute inside workspace)</label><div class="row"><input id="root" class="grow" value="voices/telugu"><button id="refresh">Refresh voices</button></div><p id="library" class="sub" role="status"></p><small id="profileHint">New profiles: reference.wav and reference.txt in any nested directory. Existing legacy reference filenames are supported.</small><details style="margin-top:18px" id="manager"><summary style="cursor:pointer;font-weight:600">Manage voice profiles</summary><div class="row" style="margin-top:12px"><select id="existing" class="grow" aria-label="Existing voice"></select><button id="loadVoice" type="button">Load profile</button><button id="newVoice" type="button">New profile</button></div><label for="profilePath">Profile path relative to voice root</label><input id="profilePath" placeholder="people/my_narrator/energetic"><label for="refFile">Reference audio or video</label><input id="refFile" type="file" accept="audio/*,video/*,.mp3,.wav,.mp4,.m4a,.mkv,.webm,.mov,.flac,.ogg,.aac,.avi,.opus,.wma,.wmv,.m4v,.aiff,.caf,.ts,.3gp,.amr,.ape,.ac3,.eac3,.w64"><small>Up to 200 MB. Select a clean section with one speaker and no background music. Leave empty for transcript-only updates.</small><div class="controls"><div><label for="clipStart">Start time (seconds)</label><input id="clipStart" type="number" min="0" max="86400" step="0.01" value="0"></div><div><label for="clipDuration">Clip duration (seconds)</label><input id="clipDuration" type="number" min="1" max="30" step="0.01" value="10"></div></div><div class="row" style="margin-top:10px"><button id="prepareClip" type="button">Extract &amp; preview clip</button><span id="clipState" class="sub" role="status"></span></div><small>FFmpeg extracts the first audio track and converts to 24 kHz mono PCM WAV. Preview the exact extracted clip before writing its transcript.</small><audio id="managerAudio" controls preload="none" hidden></audio><label for="refText" id="transcriptLabel">Exact reference transcript</label><textarea id="refText" placeholder="Enter the exact words spoken in the extracted clip"></textarea><label><input id="replaceVoice" style="width:auto" type="checkbox"> Allow updating an existing profile (backup first)</label><label><input id="rights" style="width:auto" type="checkbox"> I have permission to use this recording for voice cloning and my intended output.</label><div class="row"><button id="saveVoice" class="primary" type="button">Save voice profile</button><span id="voiceState" role="status" class="sub"></span></div><small>Profile management writes only inside the workspace voices/ directory. Existing references are backed up under studio/voice_backups/.</small></details></div>
 <div class="panel"><h2>Narration history</h2><div class="row"><select id="history" class="grow" aria-label="Saved narration jobs"></select><button id="refreshHistory">Refresh history</button><button id="openJob">Reopen script</button><button id="playJob">Play saved audio</button></div><p id="historyState" class="sub" role="status"></p><audio id="historyAudio" controls preload="none" hidden></audio><a id="historyDownload" download hidden>Download saved WAV</a><small>Generated jobs are saved locally. Older jobs may need the original voice root selected manually. Reopening replaces the current editor contents.</small></div>
 <div class="row"><h2 class="grow">Narration sections</h2><button id="add">+ Add section</button></div><div id="sections"></div>
 <div class="panel"><div class="row"><button id="generate" class="primary">Generate narration</button><span id="state" role="status" class="sub">Ready</span></div><pre id="log" hidden></pre><div id="result" hidden><audio id="output" controls preload="metadata"></audio><a id="download" download>Download WAV</a> · <span id="location" class="sub"></span></div></div>
 </main><script>
-const $=id=>document.getElementById(id);let voices=[],activeRoot='',busy=false;const sections=$('sections');
+const $=id=>document.getElementById(id);let voices=[],activeRoot='',activeLanguage='',language='telugu',busy=false,switching=false,refreshSerial=0;const sections=$('sections');
 async function api(url,opts){const r=await fetch(url,opts);const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d;}
 function showError(e){$('state').textContent=e.message;$('state').className='error';}
 function updateSelect(s){const old=s.value;s.replaceChildren();for(const v of voices){let o=new Option(v,v);s.add(o)}if(voices.includes(old))s.value=old;else if(voices.includes('male'))s.value='male';}
 function renumber(){[...sections.children].forEach((el,i)=>{el.querySelector('h2').textContent='Section '+(i+1);el.querySelector('.remove').disabled=sections.children.length===1;});}
-function addSection(){const el=document.createElement('div');el.className='section';el.innerHTML=`<div class="row"><h2 class="grow"></h2><button class="remove" type="button">Remove</button></div><label>Voice profile</label><div class="row"><select class="voice grow" aria-label="Voice profile"></select><button class="preview" type="button">Preview reference</button></div><audio class="reference" controls preload="none" hidden></audio><label>Narration text</label><textarea class="text" lang="te" aria-label="Narration text" placeholder="Paste Telugu narration here"></textarea><div class="controls"><div><label>Speed (0.75–1.25)</label><input class="speed" type="number" min="0.75" max="1.25" step="0.05" value="1.00"></div><div><label>Volume (dB)</label><input class="volume" type="number" min="-12" max="6" step="1" value="0"></div><div><label>Pause after (ms)</label><input class="pause" type="number" min="0" max="10000" step="1" value="0"></div><div><label>Quality</label><select class="mode"><option value="fast">Fast · 16 steps</option><option value="quality">Quality · 32 steps</option></select></div></div><label>Delivery preset (speed and pause only)</label><select class="preset"><option value="">Custom</option><option value="1.15,300">Energetic opening</option><option value="1,400">Neutral</option><option value="0.9,500">Educational</option><option value="0.85,600">Calm</option><option value="0.9,900">Suspenseful pacing</option></select>`;const q=s=>el.querySelector(s);updateSelect(q('.voice'));q('.remove').onclick=()=>{el.remove();renumber()};q('.preset').onchange=()=>{if(q('.preset').value){const [s,p]=q('.preset').value.split(',');q('.speed').value=s;q('.pause').value=p}};q('.preview').onclick=()=>{if(!q('.voice').value)return;const a=q('.reference');a.hidden=false;a.src='/api/reference?'+new URLSearchParams({root:activeRoot,voice:q('.voice').value});a.play().catch(()=>{});};q('.voice').onchange=()=>{q('.reference').pause();q('.reference').hidden=true;};sections.append(el);renumber();}
-async function refresh(){try{const d=await api('/api/voices?'+new URLSearchParams({root:$('root').value}));voices=d.voices;activeRoot=d.root;$('root').value=d.root;$('library').textContent=voices.length+' voice profiles found';updateSelect($('existing'));for(const el of sections.children){updateSelect(el.querySelector('.voice'));el.querySelector('.reference').pause();el.querySelector('.reference').hidden=true;}}catch(e){$('library').textContent=e.message;voices=[];activeRoot='';updateSelect($('existing'));for(const el of sections.children)updateSelect(el.querySelector('.voice'));}}
+function addSection(){const el=document.createElement('div');el.className='section';el.innerHTML=`<div class="row"><h2 class="grow"></h2><button class="remove" type="button">Remove</button></div><label>Voice profile</label><div class="row"><select class="voice grow" aria-label="Voice profile"></select><button class="preview" type="button">Preview reference</button></div><audio class="reference" controls preload="none" hidden></audio><label>Narration text</label><textarea class="text" lang="te" aria-label="Narration text" placeholder="Paste Telugu narration here"></textarea><div class="expressions" hidden><small>Insert expression at cursor:</small><div class="row" style="gap:5px;margin:6px 0"></div></div><div class="controls"><div><label>Speed (0.75–1.25)</label><input class="speed" type="number" min="0.75" max="1.25" step="0.05" value="1.00"></div><div><label>Volume (dB)</label><input class="volume" type="number" min="-12" max="6" step="1" value="0"></div><div><label>Pause after (ms)</label><input class="pause" type="number" min="0" max="10000" step="1" value="0"></div><div><label class="modeLabel">Quality</label><select class="mode"><option value="fast">Fast · 16 steps</option><option value="quality">Quality · 32 steps</option></select></div></div><label>Delivery preset (speed and pause only)</label><select class="preset"><option value="">Custom</option><option value="1.15,300">Energetic opening</option><option value="1,400">Neutral</option><option value="0.9,500">Educational</option><option value="0.85,600">Calm</option><option value="0.9,900">Suspenseful pacing</option></select>`;const q=s=>el.querySelector(s);updateSelect(q('.voice'));q('.remove').onclick=()=>{el.remove();renumber()};q('.preset').onchange=()=>{if(q('.preset').value){const [s,p]=q('.preset').value.split(',');q('.speed').value=s;q('.pause').value=p}};q('.preview').onclick=()=>{if(!q('.voice').value||!activeRoot||activeLanguage!==language||$('root').value!==activeRoot||switching)return;const a=q('.reference');a.hidden=false;a.src='/api/reference?'+new URLSearchParams({language,root:currentRoot(),voice:q('.voice').value});a.play().catch(()=>{});};q('.voice').onchange=()=>{q('.reference').pause();q('.reference').hidden=true;};configureSection(el);sections.append(el);renumber();}
+function configureSection(el){
+ const english=language==='english', text=el.querySelector('.text'), mode=el.querySelector('.mode'), old=mode.value;
+ text.lang=english?'en':'te';text.placeholder=english?'Paste English narration here':'Paste Telugu narration here';
+ el.querySelector('.modeLabel').textContent=english?'Inference mode':'Quality';
+ mode.replaceChildren(new Option(english?'Turbo (fixed)':'Fast · 16 steps','fast'));
+ if(!english){mode.add(new Option('Quality · 32 steps','quality'));mode.value=old==='quality'?'quality':'fast';}
+ mode.disabled=english;
+ const panel=el.querySelector('.expressions'), row=panel.querySelector('.row');panel.hidden=!english;row.replaceChildren();
+ if(english)for(const tag of ['laugh','chuckle','gasp','sigh','clear throat','cough','groan','sniff','shush']){
+  const button=document.createElement('button');button.type='button';button.textContent='['+tag+']';button.onclick=()=>{
+   const start=text.selectionStart,end=text.selectionEnd;
+   const left=start>0&&!/\s/.test(text.value[start-1])?' ':'';
+   const right=end<text.value.length&&/\s/.test(text.value[end])?'':' ';
+   text.setRangeText(left+'['+tag+']'+right,start,end,'end');text.focus();
+  };row.append(button);
+ }
+}
+function languageLabels(){
+ const english=language==='english';$('language').value=language;
+ $('engineInfo').textContent=english?'English narration · Chatterbox Turbo · local Docker GPU engine':'Telugu narration · IndicF5 · local Docker GPU engine';
+ $('profileHint').textContent=english?'New profiles: reference.wav; transcript optional. Nested directories and legacy WAV names are supported.':'New profiles: reference.wav and reference.txt in any nested directory. Existing legacy reference filenames are supported.';
+ $('transcriptLabel').textContent=english?'Reference transcript (optional)':'Exact reference transcript (required)';
+ $('refText').placeholder=english?'Optional notes: exact spoken words':'Enter the exact words spoken in the extracted clip';
+}
+function syncControls(){
+ const locked=busy||switching||preparingClip||savingVoice;
+ for(const id of ['language','root','refresh','openJob','generate'])$(id).disabled=locked;
+ $('add').disabled=switching;
+}
+function applyLibrary(d){
+ voices=d.voices;activeRoot=d.root;activeLanguage=d.language;$('root').value=d.root;
+ $('library').textContent=voices.length+' voice profiles found';updateSelect($('existing'));
+ for(const el of sections.children){updateSelect(el.querySelector('.voice'));el.querySelector('.reference').pause();el.querySelector('.reference').hidden=true;}
+}
+async function refresh(){
+ const serial=++refreshSerial,requested=language,root=$('root').value;
+ try{const d=await api('/api/voices?'+new URLSearchParams({language:requested,root}));
+ if(serial!==refreshSerial||requested!==language||root!==$('root').value)return;
+ applyLibrary(d);
+ }catch(e){if(serial!==refreshSerial||requested!==language)return;$('library').textContent=e.message;voices=[];activeRoot='';activeLanguage='';updateSelect($('existing'));for(const el of sections.children)updateSelect(el.querySelector('.voice'));}
+}
+async function switchLanguage(next){
+ if(next===language)return;
+ if(busy||switching||preparingClip||savingVoice){$('language').value=language;return;}
+ if([...sections.children].some(el=>el.querySelector('.text').value.trim())&&!confirm('Switch language and clear the current narration editor?')){$('language').value=language;return;}
+ switching=true;syncControls();++refreshSerial;
+ try{
+  const d=await api('/api/voices?'+new URLSearchParams({language:next}));
+  clearManager();language=next;languageLabels();sections.replaceChildren();applyLibrary(d);addSection();
+  $('output').pause();$('result').hidden=true;$('state').textContent='Ready';$('state').className='sub';$('log').hidden=true;
+ }catch(e){$('language').value=language;showError(e);}finally{switching=false;syncControls();}
+}
 function managerStatus(text,error=false){$('voiceState').textContent=text;$('voiceState').className=error?'error':'sub';}
 function clearManager(){ invalidateClip();$('clipStart').value='0';$('clipDuration').value='10';$('profilePath').value='';$('refFile').value='';$('refText').value='';$('replaceVoice').checked=false;$('rights').checked=false;$('managerAudio').pause();$('managerAudio').hidden=true;managerStatus('');}
-function currentRoot(){if(!activeRoot||$('root').value!==activeRoot)throw Error('Refresh the voice library first');return activeRoot;}
+function currentRoot(){if(!activeRoot||activeLanguage!==language||$('root').value!==activeRoot)throw Error('Refresh the voice library first');return activeRoot;}
 $('newVoice').onclick=clearManager;
-$('loadVoice').onclick=async()=>{try{const root=currentRoot(),voice=$('existing').value;if(!voice)throw Error('Select a profile');const d=await api('/api/profile?'+new URLSearchParams({root,voice}));clearManager();$('profilePath').value=voice;$('refText').value=d.transcript;$('managerAudio').src='/api/reference?'+new URLSearchParams({root,voice});$('managerAudio').hidden=false;managerStatus('Loaded '+voice);}catch(e){managerStatus(e.message,true);}};
+$('loadVoice').onclick=async()=>{if(switching||busy||preparingClip||savingVoice)return;try{const root=currentRoot(),voice=$('existing').value,requested=language;if(!voice)throw Error('Select a profile');const d=await api('/api/profile?'+new URLSearchParams({language:requested,root,voice}));if(requested!==language||root!==activeRoot||switching)return;clearManager();$('profilePath').value=voice;$('refText').value=d.transcript;$('managerAudio').src='/api/reference?'+new URLSearchParams({language,root,voice});$('managerAudio').hidden=false;managerStatus('Loaded '+voice);}catch(e){managerStatus(e.message,true);}};
 let savingVoice=false, preparingClip=false, preparedClip=null, clipURL=null, clipVersion=0;
 function clipStatus(text,error=false){$('clipState').textContent=text;$('clipState').className=error?'error':'sub';}
 function invalidateClip(){clipVersion++;preparedClip=null;const a=$('managerAudio');a.pause();a.removeAttribute('src');a.load();a.hidden=true;if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null;}clipStatus('');}
 for(const id of ['refFile','clipStart','clipDuration'])$(id).addEventListener(id==='refFile'?'change':'input',invalidateClip);
-function clipControls(disabled){for(const id of ['prepareClip','saveVoice','refFile','clipStart','clipDuration','newVoice','loadVoice'])$(id).disabled=disabled;}
-$('prepareClip').onclick=async()=>{if(preparingClip||savingVoice)return;try{const file=$('refFile').files[0];if(!file)throw Error('Choose an audio or video file first');if(file.size>200000000)throw Error('Source must be no larger than 200 MB');if(!file.size)throw Error('Source file is empty');if(busy)throw Error('Finish the narration job first');for(const id of ['clipStart','clipDuration'])if(!$(id).value||!$(id).checkValidity())throw Error('Check clip start and duration');invalidateClip();const version=clipVersion;preparingClip=true;clipControls(true);clipStatus('Uploading and extracting locally…');const q=new URLSearchParams({start:$('clipStart').value,duration:$('clipDuration').value});const r=await fetch('/api/clip?'+q,{method:'POST',headers:{'Content-Type':'application/octet-stream','X-QM-Local':'1'},body:file});if(!r.ok){const d=await r.json();throw Error(d.error||'Extraction failed');}const blob=await r.blob();if(version!==clipVersion)return;preparedClip=blob;clipURL=URL.createObjectURL(blob);$('managerAudio').src=clipURL;$('managerAudio').hidden=false;const duration=r.headers.get('X-Clip-Duration');clipStatus('Ready: '+duration+' seconds · listen and enter the exact transcript');}catch(e){clipStatus(e.message+' (If the file cannot be read, copy it to a readable local folder and reselect it.)',true);}finally{preparingClip=false;clipControls(false);}};
-$('saveVoice').onclick=async()=>{if(savingVoice)return;try{const root=currentRoot();if(busy)throw Error('Finish the narration job first');if(!$('rights').checked)throw Error('Confirm permission to use the reference');const voice=$('profilePath').value.trim(),transcript=$('refText').value.trim(),file=$('refFile').files[0];if(!voice||!transcript)throw Error('Enter a profile path and transcript');if(preparingClip)throw Error('Finish extracting the clip first');if(file&&!preparedClip)throw Error('Click Extract & preview clip first');savingVoice=true;clipControls(true);managerStatus('Saving…');let wav=null;if(file){const bytes=new Uint8Array(await preparedClip.arrayBuffer());let raw='';for(let i=0;i<bytes.length;i+=16384)raw+=String.fromCharCode(...bytes.subarray(i,i+16384));wav=btoa(raw);}const d=await api('/api/profiles',{method:'POST',headers:{'Content-Type':'application/json','X-QM-Local':'1'},body:JSON.stringify({root,voice,transcript,wav,replace:$('replaceVoice').checked,permission:true})});await refresh();$('existing').value=d.voice;invalidateClip();$('refFile').value='';$('replaceVoice').checked=false;$('rights').checked=false;$('managerAudio').src='/api/reference?'+new URLSearchParams({root,voice:d.voice});$('managerAudio').hidden=false;managerStatus('Saved '+d.voice+' · '+d.duration.toFixed(2)+' sec'+(d.backup?' · backup saved':''));}catch(e){managerStatus(e.message,true);}finally{savingVoice=false;clipControls(false);}};
-$('refresh').onclick=refresh;$('add').onclick=addSection;addSection();refresh();
-function readSections(){return [...sections.children].map(el=>{const q=s=>el.querySelector(s);for(const k of ['.speed','.volume','.pause'])if(!q(k).value||!q(k).checkValidity())throw Error('Check numeric section settings');if(!q('.voice').value||!q('.text').value.trim())throw Error('Each section needs a voice and text');return {voice:q('.voice').value,text:q('.text').value.trim(),speed:Number(q('.speed').value),volume_db:Number(q('.volume').value),pause_ms:Number(q('.pause').value),mode:q('.mode').value}})}
-function setBusy(b){busy=b;$('generate').disabled=b;$('openJob').disabled=b;}
+function clipControls(disabled){for(const id of ['prepareClip','saveVoice','refFile','clipStart','clipDuration','newVoice','loadVoice'])$(id).disabled=disabled;syncControls();}
+$('prepareClip').onclick=async()=>{if(switching||preparingClip||savingVoice)return;try{const file=$('refFile').files[0];if(!file)throw Error('Choose an audio or video file first');if(file.size>200000000)throw Error('Source must be no larger than 200 MB');if(!file.size)throw Error('Source file is empty');if(busy)throw Error('Finish the narration job first');for(const id of ['clipStart','clipDuration'])if(!$(id).value||!$(id).checkValidity())throw Error('Check clip start and duration');invalidateClip();const version=clipVersion;preparingClip=true;clipControls(true);clipStatus('Uploading and extracting locally…');const q=new URLSearchParams({language,start:$('clipStart').value,duration:$('clipDuration').value});const r=await fetch('/api/clip?'+q,{method:'POST',headers:{'Content-Type':'application/octet-stream','X-QM-Local':'1'},body:file});if(!r.ok){const d=await r.json();throw Error(d.error||'Extraction failed');}const blob=await r.blob();if(version!==clipVersion)return;preparedClip=blob;clipURL=URL.createObjectURL(blob);$('managerAudio').src=clipURL;$('managerAudio').hidden=false;const duration=r.headers.get('X-Clip-Duration');clipStatus('Ready: '+duration+' seconds · '+(language==='english'?'listen to the extracted reference':'listen and enter the exact transcript'));}catch(e){clipStatus(e.message+' (If the file cannot be read, copy it to a readable local folder and reselect it.)',true);}finally{preparingClip=false;clipControls(false);}};
+$('saveVoice').onclick=async()=>{if(switching||savingVoice)return;try{const root=currentRoot();if(busy)throw Error('Finish the narration job first');if(!$('rights').checked)throw Error('Confirm permission to use the reference');const voice=$('profilePath').value.trim(),transcript=$('refText').value.trim(),file=$('refFile').files[0];if(!voice||(language==='telugu'&&!transcript))throw Error(language==='telugu'?'Enter a profile path and transcript':'Enter a profile path');if(preparingClip)throw Error('Finish extracting the clip first');if(file&&!preparedClip)throw Error('Click Extract & preview clip first');savingVoice=true;clipControls(true);managerStatus('Saving…');let wav=null;if(file){const bytes=new Uint8Array(await preparedClip.arrayBuffer());let raw='';for(let i=0;i<bytes.length;i+=16384)raw+=String.fromCharCode(...bytes.subarray(i,i+16384));wav=btoa(raw);}const d=await api('/api/profiles',{method:'POST',headers:{'Content-Type':'application/json','X-QM-Local':'1'},body:JSON.stringify({language,root,voice,transcript,wav,replace:$('replaceVoice').checked,permission:true})});await refresh();$('existing').value=d.voice;invalidateClip();$('refFile').value='';$('replaceVoice').checked=false;$('rights').checked=false;$('managerAudio').src='/api/reference?'+new URLSearchParams({language,root,voice:d.voice});$('managerAudio').hidden=false;managerStatus('Saved '+d.voice+' · '+d.duration.toFixed(2)+' sec'+(d.backup?' · backup saved':''));}catch(e){managerStatus(e.message,true);}finally{savingVoice=false;clipControls(false);}};
+$('refresh').onclick=refresh;$('add').onclick=addSection;$('language').onchange=()=>switchLanguage($('language').value);languageLabels();addSection();refresh();
+function readSections(){return [...sections.children].map(el=>{const q=s=>el.querySelector(s);for(const k of ['.speed','.volume','.pause'])if(!q(k).value||!q(k).checkValidity())throw Error('Check numeric section settings');if(!q('.voice').value||!q('.text').value.trim())throw Error('Each section needs a voice and text');return {voice:q('.voice').value,text:q('.text').value.trim(),speed:Number(q('.speed').value),volume_db:Number(q('.volume').value),pause_ms:Number(q('.pause').value),mode:language==='english'?'fast':q('.mode').value}})}
+function setBusy(b){busy=b;syncControls();}
 let historyRows=[];
 function historyStatus(t,error=false){$('historyState').textContent=t;$('historyState').className=error?'error':'sub';}
-async function refreshHistory(){try{const old=$('history').value;const d=await api('/api/history');historyRows=d.jobs;$('history').replaceChildren();for(const j of historyRows){const label=new Date(j.modified*1000).toLocaleString()+' · '+j.sections+' section(s) · '+j.status+' · '+j.id.slice(0,8);$('history').add(new Option(label,j.id));}if(historyRows.some(j=>j.id===old))$('history').value=old;historyStatus(historyRows.length+' saved narration jobs');}catch(e){historyStatus(e.message,true);}}
+async function refreshHistory(){try{const old=$('history').value;const d=await api('/api/history?language=all');historyRows=d.jobs;$('history').replaceChildren();for(const j of historyRows){const label=new Date(j.modified*1000).toLocaleString()+' · '+(j.language==='english'?'English':'Telugu')+' · '+j.sections+' section(s) · '+j.status+' · '+j.id.slice(0,8);$('history').add(new Option(label,j.id));}if(historyRows.some(j=>j.id===old))$('history').value=old;historyStatus(historyRows.length+' saved narration jobs');}catch(e){historyStatus(e.message,true);}}
 $('refreshHistory').onclick=refreshHistory;
-$('openJob').onclick=async()=>{if(busy)return;try{const id=$('history').value;if(!id)throw Error('Select a saved job');const d=await api('/api/history/'+id);if(!confirm('Replace the current narration editor with this saved script?'))return;let root=d.root;if(!root){root=currentRoot();if(!confirm('This older job has no saved voice root. Use '+root+'?'))return;}const v=await api('/api/voices?'+new URLSearchParams({root}));const missing=[...new Set(d.sections.map(s=>s.voice).filter(x=>!v.voices.includes(x)))];if(missing.length)throw Error('Missing voice profiles: '+missing.join(', '));if(busy)throw Error('Finish the current job first');$('root').value=v.root;await refresh();if(activeRoot!==v.root||d.sections.some(s=>!voices.includes(s.voice)))throw Error('Voice library changed; retry');sections.replaceChildren();for(const s of d.sections){addSection();const el=sections.lastElementChild;for(const [cls,k] of [['voice','voice'],['text','text'],['speed','speed'],['volume','volume_db'],['pause','pause_ms'],['mode','mode']])el.querySelector('.'+cls).value=s[k]??({speed:1,volume_db:0,pause_ms:0,mode:'fast'}[k]??'');}renumber();historyStatus('Reopened '+id.slice(0,8));}catch(e){historyStatus(e.message,true);}};
+$('openJob').onclick=async()=>{
+ if(busy||switching||preparingClip||savingVoice)return;
+ switching=true;syncControls();++refreshSerial;
+ try{
+  const id=$('history').value;if(!id)throw Error('Select a saved job');
+  const d=await api('/api/history/'+id), next=d.language||'telugu';
+  if(!confirm('Replace the current narration editor with this saved script?'))return;
+  let root=d.root;
+  if(!root){root=next===language&&activeRoot&&$('root').value===activeRoot?activeRoot:'voices/'+next;if(!confirm('This older job has no saved voice root. Use '+root+'?'))return;}
+  const v=await api('/api/voices?'+new URLSearchParams({language:next,root}));
+  const missing=[...new Set(d.sections.map(s=>s.voice).filter(x=>!v.voices.includes(x)))];if(missing.length)throw Error('Missing voice profiles: '+missing.join(', '));
+  clearManager();language=next;languageLabels();sections.replaceChildren();applyLibrary(v);
+  for(const s of d.sections){addSection();const el=sections.lastElementChild;for(const [cls,k] of [['voice','voice'],['text','text'],['speed','speed'],['volume','volume_db'],['pause','pause_ms'],['mode','mode']])el.querySelector('.'+cls).value=k==='mode'&&next==='english'?'fast':s[k]??({speed:1,volume_db:0,pause_ms:0,mode:'fast'}[k]??'');}
+  renumber();$('output').pause();$('result').hidden=true;$('log').hidden=true;$('state').textContent='Ready';$('state').className='sub';historyStatus('Reopened '+id.slice(0,8));
+ }catch(e){historyStatus(e.message,true);}finally{switching=false;syncControls();}
+};
 $('playJob').onclick=()=>{try{const j=historyRows.find(x=>x.id===$('history').value);if(!j||j.status!=='completed')throw Error('No completed audio for this job');const u='/api/history-audio/'+j.id;const a=$('historyAudio');a.src=u;a.hidden=false;$('historyDownload').href=u;$('historyDownload').download=j.id+'.wav';$('historyDownload').hidden=false;a.play().catch(()=>{});historyStatus('Playing '+j.id.slice(0,8));}catch(e){historyStatus(e.message,true);}};
 $('history').onchange=()=>{$('historyAudio').pause();$('historyAudio').hidden=true;$('historyDownload').hidden=true;};
 refreshHistory();
 async function poll(id){try{const d=await api('/api/jobs/'+id);$('log').hidden=false;$('log').textContent=d.log;$('log').scrollTop=$('log').scrollHeight;$('state').textContent=d.status;if(d.status==='queued'||d.status==='running'){setTimeout(()=>poll(id),1000);return}setBusy(false);if(d.status==='completed'){$('result').hidden=false;$('output').src='/api/output/'+id;$('download').href='/api/output/'+id;$('download').download=id+'.wav';$('location').textContent=d.output;}else $('state').className='error';refreshHistory();}catch(e){showError(e);setBusy(false);}}
-$('generate').onclick=async()=>{if(busy)return;if(preparingClip||savingVoice){showError(Error('Finish preparing or saving the voice profile first'));return;}try{if(!activeRoot||$('root').value!==activeRoot)throw Error('Refresh the voice library first');const data={root:activeRoot,sections:readSections()};setBusy(true);$('result').hidden=true;$('output').pause();$('log').hidden=false;$('log').textContent='Submitting job…';$('state').className='sub';$('state').textContent='Starting';const d=await api('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json','X-QM-Local':'1'},body:JSON.stringify(data)});poll(d.id)}catch(e){showError(e);setBusy(false);}};
+$('generate').onclick=async()=>{if(busy||switching)return;if(preparingClip||savingVoice){showError(Error('Finish preparing or saving the voice profile first'));return;}try{const root=currentRoot();const data={language,root,sections:readSections()};setBusy(true);$('result').hidden=true;$('output').pause();$('log').hidden=false;$('log').textContent='Submitting job…';$('state').className='sub';$('state').textContent='Starting';const d=await api('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json','X-QM-Local':'1'},body:JSON.stringify(data)});poll(d.id)}catch(e){showError(e);setBusy(false);}};
 </script></html>'''
 
 
@@ -69,52 +135,87 @@ def within(path, root):
     return path
 
 
+ENGINES = {
+    'telugu': ('qm-voice-telugu-gpu', '/opt/indicf5/bin/python'),
+    'english': ('qm-voice-english-gpu', '/opt/chatterbox/bin/python'),
+}
+
+
+def check_language(value):
+    if not isinstance(value, str) or value not in ENGINES:
+        raise ValueError('Language must be telugu or english')
+    return value
+
+
 class Studio:
     def __init__(self, workspace):
         self.workspace = workspace.resolve()
         self.jobs_dir = within(self.workspace / 'studio/jobs', self.workspace)
-        self.output_dir = within(self.workspace / 'output/telugu', self.workspace)
+        self.output_dirs = {
+            language: within(self.workspace / 'output' / language, self.workspace)
+            for language in ENGINES
+        }
         self.jobs_dir.mkdir(parents=True, exist_ok=True)
-        self.output_dir.mkdir(parents=True, exist_ok=True)
+        for directory in self.output_dirs.values():
+            directory.mkdir(parents=True, exist_ok=True)
         self.jobs = {}
         self.lock = threading.Lock()
         self.active = None
 
-    def root(self, value):
+    def root(self, value, language='telugu'):
+        check_language(language)
         if not isinstance(value, str) or not value.strip():
             raise ValueError('Specify a voice root')
         p = within(self.workspace / value, self.workspace)
         if not p.is_dir():
             raise ValueError('Voice root does not exist')
+        # Reject roots in the other engine's standard library, while
+        # retaining V4 support for custom workspace roots.
+        for other in ENGINES:
+            if other != language and p.is_relative_to(
+                (self.workspace / 'voices' / other).resolve()
+            ):
+                raise ValueError('Voice root belongs to ' + other)
         return p
 
-    def profile(self, root, voice):
+    def profile(self, root, voice, language='telugu'):
+        check_language(language)
         if not isinstance(voice, str) or not voice or Path(voice).is_absolute():
             raise ValueError('Invalid voice profile')
         folder = within(root / voice, root)
-        txt = within(folder / 'reference.txt', root)
         wav = within(folder / 'reference.wav', root)
         if not wav.is_file():
             wav = within(folder / (folder.name + '_reference.wav'), root)
-        if not wav.is_file() or not txt.is_file() or not txt.read_text(encoding='utf-8').strip():
+        if not wav.is_file():
             raise ValueError('Incomplete voice profile: ' + voice)
+        if language == 'telugu':
+            txt = within(folder / 'reference.txt', root)
+            if not txt.is_file() or not txt.read_text(encoding='utf-8').strip():
+                raise ValueError('Incomplete voice profile: ' + voice)
         return wav
 
-    def voices(self, root):
+    def voices(self, root, language='telugu'):
+        check_language(language)
         found = []
-        for txt in root.rglob('reference.txt'):
-            name = txt.parent.relative_to(root).as_posix()
+        if language == 'telugu':
+            candidates = (p.parent for p in root.rglob('reference.txt'))
+        else:
+            candidates = (p.parent for p in root.rglob('*.wav')
+                          if p.name in ('reference.wav', p.parent.name + '_reference.wav'))
+        for folder in set(candidates):
+            name = folder.relative_to(root).as_posix()
             try:
-                self.profile(root, name)
+                self.profile(root, name, language)
                 found.append(name)
             except (ValueError, OSError):
                 pass
         return sorted(set(found))
 
-    def profile_details(self, root, voice):
-        wav = self.profile(root, voice)
+    def profile_details(self, root, voice, language='telugu'):
+        wav = self.profile(root, voice, language)
         folder = within(root / voice, root)
-        return {'voice': voice, 'transcript': within(folder / 'reference.txt', root).read_text(encoding='utf-8'), 'file': wav.name}
+        txt = within(folder / 'reference.txt', root)
+        return {'voice': voice, 'transcript': txt.read_text(encoding='utf-8') if txt.is_file() else '', 'file': wav.name, 'language': language}
 
     @staticmethod
     def validate_wav(raw):
@@ -134,7 +235,8 @@ class Studio:
         except (wave.Error, EOFError) as e:
             raise ValueError('Invalid PCM WAV recording') from e
 
-    def extract_clip(self, stream, size, start, duration):
+    def extract_clip(self, stream, size, start, duration, language='telugu'):
+        container, _ = ENGINES[check_language(language)]
         if not (0 < size <= 200_000_000):
             raise ValueError('Media upload must be 1 byte to 200 MB')
         if not (math.isfinite(start) and math.isfinite(duration) and 0 <= start <= 86400 and 1 <= duration <= 30):
@@ -158,7 +260,7 @@ class Studio:
                     out.write(data)
                     left -= len(data)
             formats = 'mov,mp3,wav,matroska,webm,flac,aac,ogg,avi,mpeg,mpegts,asf,ac3,eac3,aiff,amr,ape,au,flv,caf,w64'
-            cmd = ['docker','exec','qm-voice-telugu-gpu','ffmpeg',
+            cmd = ['docker','exec',container,'ffmpeg',
                    '-hide_banner','-loglevel','error','-nostdin','-n',
                    '-protocol_whitelist','file,pipe','-format_whitelist',formats,
                    '-ss',str(start),'-i',self.container_path(source),
@@ -178,7 +280,8 @@ class Studio:
             return raw, actual
 
     def save_profile(self, data):
-        root = self.root(data['root'])
+        language = check_language(data.get('language', 'telugu'))
+        root = self.root(data['root'], language)
         library = self.workspace / 'voices'
         if not root.is_relative_to(library) or library.resolve() != library:
             raise ValueError('Profile management is restricted to workspace voices/')
@@ -188,8 +291,10 @@ class Studio:
         folder = root / voice
         if folder.resolve() != folder or not folder.is_relative_to(root):
             raise ValueError('Symbolic links are not supported for profile changes')
-        transcript = data['transcript']
-        if not isinstance(transcript, str) or not 1 <= len(transcript.strip()) <= 10000:
+        transcript = data.get('transcript', '')
+        if not isinstance(transcript, str) or len(transcript.strip()) > 10000:
+            raise ValueError('Reference transcript must be at most 10000 characters')
+        if language == 'telugu' and not transcript.strip():
             raise ValueError('Enter a reference transcript (1–10000 characters)')
         if data.get('permission') is not True:
             raise ValueError('Confirm permission to use the recording')
@@ -217,15 +322,32 @@ class Studio:
             if raw is None:
                 source = wav if wav.is_file() else legacy
                 if not source.is_file(): raise ValueError('New profile requires a WAV recording')
-                duration = self.validate_wav(source.read_bytes())
+                if language == 'telugu':
+                    duration = self.validate_wav(source.read_bytes())
+                else:
+                    # Existing English references can be stereo or have a
+                    # different sample rate. Do not rewrite them just to edit text.
+                    try:
+                        with wave.open(str(source), 'rb') as w:
+                            n, rate = w.getnframes(), w.getframerate()
+                            if n < 1 or rate < 1:
+                                raise ValueError('Empty reference WAV')
+                            w.setpos(n - 1)
+                            if len(w.readframes(1)) != w.getnchannels() * w.getsampwidth():
+                                raise ValueError('Truncated reference WAV')
+                            duration = n / rate
+                    except (wave.Error, EOFError) as e:
+                        raise ValueError('Cannot read existing PCM WAV; import a new clip') from e
             backup = None
             if existing:
                 backup = within(self.workspace/'studio/voice_backups'/uuid4().hex, self.workspace)
                 backup.mkdir(parents=True, exist_ok=False)
                 for target in existing: shutil.copy2(target,backup/target.name)
-                (backup/'profile.json').write_text(json.dumps({'root':str(root.relative_to(self.workspace)), 'voice':voice},ensure_ascii=False),encoding='utf-8')
+                (backup/'profile.json').write_text(json.dumps({'root':str(root.relative_to(self.workspace)), 'voice':voice, 'language':language},ensure_ascii=False),encoding='utf-8')
             folder.mkdir(parents=True, exist_ok=True)
-            updates = [(txt,transcript.strip().encode('utf-8'))]
+            updates = []
+            if language == 'telugu' or transcript.strip() or txt.is_file():
+                updates.append((txt,transcript.strip().encode('utf-8')))
             if raw is not None: updates.append((wav,raw))
             staged = []
             changed = []
@@ -252,14 +374,15 @@ class Studio:
         return '/studio/' + within(path, self.workspace).relative_to(self.workspace).as_posix()
 
     def submit(self, data):
-        root = self.root(data['root'])
+        language = check_language(data.get('language', 'telugu'))
+        root = self.root(data['root'], language)
         sections = data['sections']
         if not isinstance(sections, list) or not 1 <= len(sections) <= 100:
             raise ValueError('Provide 1–100 narration sections')
         clean = []
         for s in sections:
             voice, text = s['voice'], s['text']
-            self.profile(root, voice)
+            self.profile(root, voice, language)
             if not isinstance(text, str) or not text.strip() or len(text) > 20000:
                 raise ValueError('Each section needs 1–20000 characters')
             speed, volume, pause = float(s['speed']), float(s['volume_db']), float(s['pause_ms'])
@@ -272,11 +395,11 @@ class Studio:
                 raise RuntimeError('A narration is already running')
             ident = uuid4().hex
             job = self.jobs_dir / (ident + '.json')
-            output = self.output_dir / (ident + '.wav')
-            job.write_text(json.dumps({'root': root.relative_to(self.workspace).as_posix(), 'sections': clean}, ensure_ascii=False, indent=2), encoding='utf-8')
-            self.jobs[ident] = dict(status='queued', log='', output=str(output.relative_to(self.workspace)))
+            output = self.output_dirs[language] / (ident + '.wav')
+            job.write_text(json.dumps({'language': language, 'root': root.relative_to(self.workspace).as_posix(), 'sections': clean}, ensure_ascii=False, indent=2), encoding='utf-8')
+            self.jobs[ident] = dict(status='queued', log='', language=language, output=str(output.relative_to(self.workspace)))
             self.active = ident
-        threading.Thread(target=self.run, args=(ident, root, job, output), daemon=True).start()
+        threading.Thread(target=self.run, args=(ident, root, job, output, language), daemon=True).start()
         return ident
 
     def history_detail(self, ident):
@@ -287,11 +410,12 @@ class Studio:
         sections = data['sections']
         if not isinstance(sections, list) or not 1 <= len(sections) <= 100 or any(not isinstance(s, dict) or not isinstance(s.get('voice'), str) or not isinstance(s.get('text'), str) for s in sections):
             raise ValueError('Invalid saved job')
-        return {'id': ident, 'root': data.get('root'), 'sections': sections}
+        return {'id': ident, 'language': check_language(data.get('language', 'telugu')), 'root': data.get('root'), 'sections': sections}
 
     def history_audio(self, ident):
-        self.history_detail(ident)
-        path = within(self.output_dir / (ident + '.wav'), self.output_dir)
+        detail = self.history_detail(ident)
+        directory = self.output_dirs[detail['language']]
+        path = within(directory / (ident + '.wav'), directory)
         with self.lock:
             live = self.jobs.get(ident, {}).get('status')
         if live is not None and live != 'completed':
@@ -308,12 +432,16 @@ class Studio:
                 raise ValueError('Incomplete saved WAV')
         return path
 
-    def history(self):
+    def history(self, language=None):
+        if language is not None:
+            check_language(language)
         result = []
         for path in sorted(self.jobs_dir.glob('*.json'), key=lambda p:p.stat().st_mtime, reverse=True):
             ident = path.stem
             try:
                 d = self.history_detail(ident)
+                if language is not None and d['language'] != language:
+                    continue
                 with self.lock:
                     status = self.jobs.get(ident, {}).get('status')
                 if status is None or status == 'completed':
@@ -322,12 +450,12 @@ class Studio:
                         status = 'completed'
                     except (OSError, ValueError, wave.Error, EOFError):
                         status = 'no saved audio'
-                result.append({'id':ident,'modified':path.stat().st_mtime,'sections':len(d['sections']),'status':status})
+                result.append({'id':ident,'modified':path.stat().st_mtime,'sections':len(d['sections']),'status':status,'language':d['language']})
             except (OSError, ValueError, KeyError, TypeError):
                 continue
         return result
 
-    def run(self, ident, root, job, output):
+    def run(self, ident, root, job, output, language='telugu'):
         def update(**kw):
             with self.lock:
                 self.jobs[ident].update(kw)
@@ -336,7 +464,8 @@ class Studio:
                 self.jobs[ident]['log'] = (self.jobs[ident]['log'] + line)[-60000:]
         update(status='running')
         try:
-            cmd = ['docker','exec','qm-voice-telugu-gpu','/opt/indicf5/bin/python','-u','/studio/telugu/studio.py','--voices-root',self.container_path(root),'--job',self.container_path(job),'--output',self.container_path(output)]
+            container, python = ENGINES[check_language(language)]
+            cmd = ['docker','exec',container,python,'-u',f'/studio/{language}/studio.py','--voices-root',self.container_path(root),'--job',self.container_path(job),'--output',self.container_path(output)]
             with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace') as proc:
                 for line in proc.stdout:
                     append(line)
@@ -396,13 +525,19 @@ def make_handler(app, port):
             try:
                 if url.path == '/': return self.send_data(200,HTML.encode(),'text/html; charset=utf-8')
                 if url.path == '/api/voices':
-                    root = app.root(q.get('root',['voices/telugu'])[0]); return self.json(200,{'root':root.relative_to(app.workspace).as_posix(),'voices':app.voices(root)})
+                    language = check_language(q.get('language',['telugu'])[0])
+                    root = app.root(q.get('root',[f'voices/{language}'])[0], language)
+                    return self.json(200,{'language':language,'root':root.relative_to(app.workspace).as_posix(),'voices':app.voices(root, language)})
                 if url.path == '/api/profile':
-                    return self.json(200,app.profile_details(app.root(q['root'][0]),q['voice'][0]))
+                    language = check_language(q.get('language',['telugu'])[0])
+                    return self.json(200,app.profile_details(app.root(q['root'][0], language),q['voice'][0],language))
                 if url.path == '/api/reference':
-                    return self.audio(app.profile(app.root(q['root'][0]),q['voice'][0]))
+                    language = check_language(q.get('language',['telugu'])[0])
+                    return self.audio(app.profile(app.root(q['root'][0], language),q['voice'][0],language))
                 if url.path == '/api/history':
-                    return self.json(200, {'jobs': app.history()})
+                    # V4 browser requests without a language remain Telugu-only.
+                    language = q.get('language',['telugu'])[0]
+                    return self.json(200, {'jobs': app.history(None if language == 'all' else language)})
                 m = re.fullmatch(r'/api/(history|history-audio)/([a-f0-9]{32})', url.path)
                 if m:
                     kind, ident = m.groups()
@@ -416,7 +551,7 @@ def make_handler(app, port):
                     if not data: return self.json(404,{'error':'Job not found'})
                     if kind=='jobs': return self.json(200,data)
                     if data['status']!='completed': return self.json(409,{'error':'Output not ready'})
-                    return self.audio(within(app.workspace / data['output'],app.output_dir))
+                    return self.audio(within(app.workspace / data['output'],app.output_dirs[data['language']]))
                 return self.json(404,{'error':'Not found'})
             except (BrokenPipeError, ConnectionResetError): pass
             except (ValueError,KeyError,OSError) as e: self.json(400,{'error':str(e)})
@@ -431,7 +566,8 @@ def make_handler(app, port):
                     q = parse_qs(url.query)
                     if self.headers.get('Content-Type') != 'application/octet-stream':
                         raise ValueError('Expected a media file upload')
-                    raw, actual = app.extract_clip(self.rfile, n, float(q['start'][0]), float(q['duration'][0]))
+                    language = check_language(q.get('language',['telugu'])[0])
+                    raw, actual = app.extract_clip(self.rfile, n, float(q['start'][0]), float(q['duration'][0]), language)
                     self.send_response(200)
                     self.send_header('Content-Type','audio/wav')
                     self.send_header('Content-Length',str(len(raw)))
@@ -456,8 +592,9 @@ def main():
     parser.add_argument('--workspace',type=Path,default=Path(__file__).resolve().parent.parent)
     parser.add_argument('--port',type=int,default=8765)
     args=parser.parse_args()
-    if not (args.workspace/'telugu/studio.py').is_file():
-        parser.error('Workspace must contain telugu/studio.py')
+    for language in ENGINES:
+        if not (args.workspace/language/'studio.py').is_file():
+            parser.error(f'Workspace must contain {language}/studio.py')
     if not shutil.which('docker'): parser.error('Docker CLI not found on host')
     app=Studio(args.workspace)
     server=ThreadingHTTPServer(('127.0.0.1',args.port),make_handler(app,args.port))
