@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=QM Voice Studio V2
+Comment=Local AI voice studio
+Exec=/opt/qm-voice-studio-v2/installers/linux/open.sh
+Icon=/opt/qm-voice-studio-v2/branding/icon-256.png
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;
+StartupNotify=true

@@ -1,0 +1,19 @@
+# Experimental native Linux ARM64 variant. Same application, no CUDA packages.
+ARG UV_VERSION
+FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv_source
+FROM ubuntu:24.04
+ARG PYTHON_VERSION
+ARG VENV_PATH
+ENV DEBIAN_FRONTEND=noninteractive UV_PYTHON_INSTALL_DIR=/opt/uv-python UV_HTTP_TIMEOUT=300 UV_LINK_MODE=copy PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git ffmpeg libsndfile1 build-essential && rm -rf /var/lib/apt/lists/*
+COPY --from=uv_source /uv /uvx /usr/local/bin/
+ENV VIRTUAL_ENV=${VENV_PATH}
+ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
+RUN uv python install "${PYTHON_VERSION}" && uv venv --python "${PYTHON_VERSION}" "${VIRTUAL_ENV}"
+COPY requirements.lock.txt /tmp/requirements.lock.txt
+# Retain captured non-CUDA dependencies; fail on unresolved platform-specific requirements.
+RUN grep -viE '^(torch|torchaudio|triton)==|^nvidia[-_]|^pytorch[-_]triton' /tmp/requirements.lock.txt > /tmp/requirements-other.txt && uv pip install --python "${VIRTUAL_ENV}/bin/python" --no-deps --index-url https://pypi.org/simple -r /tmp/requirements-other.txt
+RUN uv pip install --python "${VIRTUAL_ENV}/bin/python" --no-deps --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchaudio==2.6.0 && uv pip check --python "${VIRTUAL_ENV}/bin/python"
+RUN python -c 'import platform,torch,torchaudio; assert platform.machine()=="aarch64"; assert torch.version.cuda is None; assert torch.ones(4).sum().item()==4; print(torch.__version__,torchaudio.__version__)'
+WORKDIR /studio
+CMD ["bash"]

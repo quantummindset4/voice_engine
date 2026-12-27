@@ -1,0 +1,4 @@
+qm-chatterbox-turbo:bundle-v1 sha256:c8ebc60fbeb5d4d025caccff0d400d19639caae9cf4863c8457731257aa94d70 amd64
+qm-indicf5:bundle-v1 sha256:f2b206bb25ca1d6e2e0b3f5f504042124eca4e11a7da70de6f1b72494672b759 amd64
+qm-studio:portable-v2 sha256:03ee1d37e5a09a8c8388fbeda59e287065f4f3f7c144c4a071d8617a1a4d5bd6 amd64
+ubuntu:24.04 sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 amd64

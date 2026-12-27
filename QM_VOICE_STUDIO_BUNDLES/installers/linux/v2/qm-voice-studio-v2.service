@@ -1,0 +1,8 @@
+[Unit]
+Description=QM Voice Studio V2 container launcher
+[Service]
+Type=simple
+ExecStart=/opt/qm-voice-studio-v2/installers/linux/run.sh
+Restart=no
+KillSignal=SIGINT
+TimeoutStopSec=infinity
