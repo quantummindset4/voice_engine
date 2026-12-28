@@ -1,0 +1,833 @@
+===== SAFETY CHECK =====
+===== PREPARE ISOLATED TEST KIT =====
+===== TEST 1: FRESH INSTALLATION =====
+qm-voice-studio-portable-v2-dev3.tar.gz: OK
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+[INSTALL] Fresh application installation
+Verifying model integrity: english
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: english
+ Verified files: 11
+========================================
+Verifying model integrity: telugu
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: telugu
+ Verified files: 6
+========================================
+Edition: mixed
+Compute: cpu
+Model store: /tmp/tmp.sSLHUmtfOK/home/QM_VOICE_STUDIO/portable-v2/models
+Workspace: /tmp/tmp.sSLHUmtfOK/home/QM_VOICE_STUDIO/portable-v2/workspace
+Missing resources will be downloaded. Allow 60 GiB free space for a fresh Mixed installation.
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+===== PREPARE ENGINE IMAGES =====
+[REUSE] qm-chatterbox-turbo:bundle-v1
+ENGINE CPU SMOKE: PASSED
+[REUSE] qm-indicf5:bundle-v1
+ENGINE CPU SMOKE: PASSED
+===== PREPARE STUDIO IMAGE =====
+STUDIO NON-ROOT VALIDATION: PASSED
+[REUSE] Verified qm-studio:portable-v2-dev3
+STUDIO IMAGE PREPARATION: PASSED
+===== PREPARE MODELS =====
+Verifying model integrity: mixed
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: mixed
+ Verified files: 17
+========================================
+[REUSE] Verified models
+===== STORAGE =====
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         1         29.48GB   5.421GB (18%)
+Containers      1         1         8.192kB   0B (0%)
+Local Volumes   0         0         0B        0B
+Build Cache     37        0         4.742GB   188.4kB
+4.2G	/home/krishna/QM_VOICE_STUDIO/mixed/models
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  937G  352G  538G  40% /
+COMMON RUNTIME PREPARATION: PASSED
+[COMMIT] Activating verified application
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+WINDOWS WSL RUNTIME PREPARATION: PASSED
+Existing models and workspace preserved
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+[PASS] Fresh application installation
+===== TEST 2: DEV2 TO DEV3 UPGRADE =====
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/download.sh: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+qm-voice-studio-portable-v2-dev3.tar.gz: OK
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+[UPGRADE] Existing installation detected
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/download.sh: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+Verifying model integrity: english
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: english
+ Verified files: 11
+========================================
+Verifying model integrity: telugu
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: telugu
+ Verified files: 6
+========================================
+Edition: mixed
+Compute: cpu
+Model store: /tmp/tmp.sSLHUmtfOK/home/QM_VOICE_STUDIO/portable-v2/models
+Workspace: /tmp/tmp.sSLHUmtfOK/home/QM_VOICE_STUDIO/portable-v2/workspace
+Missing resources will be downloaded. Allow 60 GiB free space for a fresh Mixed installation.
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+===== PREPARE ENGINE IMAGES =====
+[REUSE] qm-chatterbox-turbo:bundle-v1
+ENGINE CPU SMOKE: PASSED
+[REUSE] qm-indicf5:bundle-v1
+ENGINE CPU SMOKE: PASSED
+===== PREPARE STUDIO IMAGE =====
+STUDIO NON-ROOT VALIDATION: PASSED
+[REUSE] Verified qm-studio:portable-v2-dev3
+STUDIO IMAGE PREPARATION: PASSED
+===== PREPARE MODELS =====
+Verifying model integrity: mixed
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: mixed
+ Verified files: 17
+========================================
+[REUSE] Verified models
+===== STORAGE =====
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         1         29.48GB   5.421GB (18%)
+Containers      1         1         8.192kB   0B (0%)
+Local Volumes   0         0         0B        0B
+Build Cache     37        0         4.742GB   188.4kB
+4.2G	/home/krishna/QM_VOICE_STUDIO/mixed/models
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  937G  352G  538G  40% /
+COMMON RUNTIME PREPARATION: PASSED
+[COMMIT] Activating verified application
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+WINDOWS WSL RUNTIME PREPARATION: PASSED
+Existing models and workspace preserved
+[PASS] Dev2 application upgraded to Dev3
+===== TEST 3: REPEATED INSTALLATION =====
+qm-voice-studio-portable-v2-dev3.tar.gz: OK
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+[UPGRADE] Existing installation detected
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+Verifying model integrity: english
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: english
+ Verified files: 11
+========================================
+Verifying model integrity: telugu
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: telugu
+ Verified files: 6
+========================================
+Edition: mixed
+Compute: cpu
+Model store: /tmp/tmp.sSLHUmtfOK/home/QM_VOICE_STUDIO/portable-v2/models
+Workspace: /tmp/tmp.sSLHUmtfOK/home/QM_VOICE_STUDIO/portable-v2/workspace
+Missing resources will be downloaded. Allow 60 GiB free space for a fresh Mixed installation.
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+===== PREPARE ENGINE IMAGES =====
+[REUSE] qm-chatterbox-turbo:bundle-v1
+ENGINE CPU SMOKE: PASSED
+[REUSE] qm-indicf5:bundle-v1
+ENGINE CPU SMOKE: PASSED
+===== PREPARE STUDIO IMAGE =====
+STUDIO NON-ROOT VALIDATION: PASSED
+[REUSE] Verified qm-studio:portable-v2-dev3
+STUDIO IMAGE PREPARATION: PASSED
+===== PREPARE MODELS =====
+Verifying model integrity: mixed
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: mixed
+ Verified files: 17
+========================================
+[REUSE] Verified models
+===== STORAGE =====
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         1         29.48GB   5.421GB (18%)
+Containers      1         1         8.192kB   0B (0%)
+Local Volumes   0         0         0B        0B
+Build Cache     37        0         4.742GB   188.4kB
+4.2G	/home/krishna/QM_VOICE_STUDIO/mixed/models
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  937G  352G  538G  40% /
+COMMON RUNTIME PREPARATION: PASSED
+[COMMIT] Activating verified application
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+WINDOWS WSL RUNTIME PREPARATION: PASSED
+Existing models and workspace preserved
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+[PASS] Repeated installation
+===== TEST 4: CONTROLLED FAILURE =====
+qm-voice-studio-portable-v2-dev3.tar.gz: OK
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+[UPGRADE] Existing installation detected
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+Verifying model integrity: english
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: english
+ Verified files: 11
+========================================
+Verifying model integrity: telugu
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: telugu
+ Verified files: 6
+========================================
+Edition: mixed
+Compute: auto
+Model store: /tmp/tmp.sSLHUmtfOK/home/QM_VOICE_STUDIO/portable-v2/models
+Workspace: /tmp/tmp.sSLHUmtfOK/home/QM_VOICE_STUDIO/portable-v2/workspace
+Missing resources will be downloaded. Allow 60 GiB free space for a fresh Mixed installation.
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+===== PREPARE ENGINE IMAGES =====
+[REUSE] qm-chatterbox-turbo:bundle-v1
+ENGINE CPU SMOKE: PASSED
+[REUSE] qm-indicf5:bundle-v1
+ENGINE CPU SMOKE: PASSED
+===== PREPARE STUDIO IMAGE =====
+STUDIO NON-ROOT VALIDATION: PASSED
+[REUSE] Verified qm-studio:portable-v2-dev3
+STUDIO IMAGE PREPARATION: PASSED
+===== PREPARE MODELS =====
+Verifying model integrity: mixed
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: mixed
+ Verified files: 17
+========================================
+[REUSE] Verified models
+===== STORAGE =====
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         1         29.48GB   5.421GB (18%)
+Containers      1         1         8.192kB   0B (0%)
+Local Volumes   0         0         0B        0B
+Build Cache     37        0         4.742GB   188.4kB
+4.2G	/home/krishna/QM_VOICE_STUDIO/mixed/models
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  937G  352G  538G  40% /
+COMMON RUNTIME PREPARATION: PASSED
+[COMMIT] Activating verified application
+[TEST] Injecting controlled installation failure
+[ROLLBACK] Restoring previous installation
+Recovery directory retained: /tmp/tmp.sSLHUmtfOK/home/.local/share/qm-voice-studio-v2/stage.QmY0lN
+[PASS] Controlled failure triggered
+===== TEST 5: VERIFY ROLLBACK =====
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+[PASS] Application restored
+[PASS] Settings restored
+[PASS] Launcher restored
+[PASS] Studio image preserved
+[PASS] Workspace preserved
+===== TEST 6: MODEL PRESERVATION =====
+Verifying model integrity: mixed
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: mixed
+ Verified files: 17
+========================================
+[PASS] All model files preserved
+===== RECOVERY RESOURCE REPORT =====
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+qm-studio:dev3-rollback-314153   bbf6f3d83ae3        807MB          211MB        
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         1         29.48GB   5.421GB (18%)
+Containers      1         1         8.192kB   0B (0%)
+Local Volumes   0         0         0B        0B
+Build Cache     37        0         4.742GB   188.4kB
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  937G  352G  538G  40% /
+========================================
+DEV3 INSTALLATION AND ROLLBACK: PASSED
+========================================

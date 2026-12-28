@@ -1,0 +1,175 @@
+===== DEV3 FINAL LABLAP VALIDATION =====
+Monday 28 December 2026 10:43:26 PM IST
+===== 1. PACKAGE INTEGRITY =====
+qm-voice-studio-portable-v2-dev3.tar.gz: OK
+QM_Voice_Studio_V2_Windows_Dev3_Setup.exe: OK
+===== 2. SAFETY CHECK =====
+===== 3. EXTRACT EXACT DEV3 PAYLOAD =====
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+===== 4. MODEL INTEGRITY =====
+Verifying model integrity: mixed
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: mixed
+ Verified files: 17
+========================================
+===== 5. PREPARE DEV3 RUNTIME =====
+./branding/icon-256.png: OK
+./branding/icon-32.png: OK
+./branding/icon.ico: OK
+./branding/logo.png: OK
+./engines/Dockerfile: OK
+./engines/english/requirements.lock.txt: OK
+./engines/telugu/requirements.lock.txt: OK
+./image-inventory.txt: OK
+./installers/common/install_progress.py: OK
+./installers/common/prepare_runtime.sh: OK
+./installers/common/validate_hf.py: OK
+./model_manager/check_integrity.sh: OK
+./model_manager/download.sh: OK
+./model_manager/download_models.py: OK
+./model_manager/models.sha256: OK
+./portable-v2/runtime/launcher.sh: OK
+./portable-v2/source/common/engine_api.py: OK
+./portable-v2/source/english/generate.py: OK
+./portable-v2/source/english/studio.py: OK
+./portable-v2/source/studio/Dockerfile: OK
+./portable-v2/source/studio/favicon.png: OK
+./portable-v2/source/studio/web_container.py: OK
+./portable-v2/source/telugu/generate.py: OK
+./portable-v2/source/telugu/studio.py: OK
+===== PREPARE ENGINE IMAGES =====
+[REUSE] qm-chatterbox-turbo:bundle-v1
+ENGINE CPU SMOKE: PASSED
+[REUSE] qm-indicf5:bundle-v1
+ENGINE CPU SMOKE: PASSED
+===== PREPARE STUDIO IMAGE =====
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 394B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 61.95kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#5 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#5 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 ffmpeg && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/4] WORKDIR /opt/qm-studio
+#7 CACHED
+
+#8 [4/4] COPY --chmod=644 web_container.py favicon.png ./
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers 0.0s done
+#9 exporting manifest sha256:57e3f9dc0acea80edda2bb4834b06d3e1abfa61d43fce65e33c872e2b5c9eaf3 done
+#9 exporting config sha256:3ae19511c3959bf6b99408600a2ef3e8481884903e7379000e30e37f6e25e841 done
+#9 exporting attestation manifest sha256:7199ab45c46e20c36f4d3125e982f6d49f92fbaba7113e3a176182c1b28851fc
+#9 exporting attestation manifest sha256:7199ab45c46e20c36f4d3125e982f6d49f92fbaba7113e3a176182c1b28851fc 0.0s done
+#9 exporting manifest list sha256:bbf6f3d83ae3509d0169459c7df6f056d38a4063412c9957f510d166758b4e35 done
+#9 naming to docker.io/library/qm-studio:dev3-candidate-307543 done
+#9 unpacking to docker.io/library/qm-studio:dev3-candidate-307543 0.0s done
+#9 DONE 0.1s
+STUDIO NON-ROOT VALIDATION: PASSED
+[OK] Validated Studio image installed
+STUDIO IMAGE PREPARATION: PASSED
+===== PREPARE MODELS =====
+Verifying model integrity: mixed
+english/chatterbox-turbo/added_tokens.json: OK
+english/chatterbox-turbo/conds.pt: OK
+english/chatterbox-turbo/merges.txt: OK
+english/chatterbox-turbo/README.md: OK
+english/chatterbox-turbo/s3gen_meanflow.safetensors: OK
+english/chatterbox-turbo/special_tokens_map.json: OK
+english/chatterbox-turbo/t3_turbo_v1.safetensors: OK
+english/chatterbox-turbo/t3_turbo_v1.yaml: OK
+english/chatterbox-turbo/tokenizer_config.json: OK
+english/chatterbox-turbo/ve.safetensors: OK
+english/chatterbox-turbo/vocab.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/checkpoints/vocab.txt: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/config.json: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.py: OK
+telugu/huggingface/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf/model.safetensors: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml: OK
+telugu/huggingface/hub/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin: OK
+
+========================================
+ MODEL INTEGRITY: PASSED
+ Edition: mixed
+ Verified files: 17
+========================================
+[REUSE] Verified models
+===== STORAGE =====
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         1         29.48GB   5.421GB (18%)
+Containers      1         1         8.192kB   0B (0%)
+Local Volumes   0         0         0B        0B
+Build Cache     37        0         4.742GB   188.4kB
+4.2G	/home/krishna/QM_VOICE_STUDIO/mixed/models
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  937G  352G  538G  40% /
+COMMON RUNTIME PREPARATION: PASSED
+===== 6. NON-ROOT IMAGE VALIDATION =====
+web_container.py 0644 READABLE: PASSED
+favicon.png 0644 READABLE: PASSED
+ACTUAL USER PERMISSION TEST: PASSED
+===== 7. START MIXED CPU RUNTIME =====
+[ERROR] Exit Linux Beta 1 (mixed) first
+Runtime exited during startup.
+Validation workspace retained: /tmp/tmp.LnTxKByh8z
